@@ -21,59 +21,59 @@ This session covers:
    - Leave other settings as default  
 4. Click **Save**
 
-### Using CLI
-```bash
-splunk add index linux_logs -auth admin:changeme
-```
 ---
 
 ## 2️⃣ Install Splunk Universal Forwarder (Ubuntu)
+
 ```bash
 # Download UF package
-wget -O splunkforwarder.tgz 'https://download.splunk.com/products/universalforwarder/releases/9.2.0/linux/splunkforwarder-9.2.0-linux-2.6-x86_64.tgz'
 
-# Extract to /opt
-sudo tar -xvzf splunkforwarder.tgz -C /opt/
+wget -O splunkforwarder-10.0.1-c486717c322b-linux-amd64.deb "https://download.splunk.com/products/universalforwarder/releases/10.0.1/linux/splunkforwarder-10.0.1-c486717c322b-linux-amd64.deb"
+
+# Install
+sudo apt install ./splunkforwarder-10.0.1-c486717c322b-linux-amd64.deb
 
 # Change to bin directory
 cd /opt/splunkforwarder/bin
 
-# Start for first time & accept license
-sudo ./splunk start --accept-license
+# Start for first time & accept license & Enable the Universal Forwarder to start on system start up
 
-# Enable boot-start
-sudo ./splunk enable boot-start
+sudo ./splunk enable boot-start --accept-license --answer-yes
+
+
+```
 Note: During first startup, Splunk asks for an admin user. This user manages the forwarder service and applies configs.
-````
+
 ---
 
 ## 3️⃣ Configure User Permissions for Log Access
+
+
 ```bash
 # Check running user
-ps -ef | grep splunkd
+ps -eo user:20,pid,cmd | grep splunkd
 
-# Check syslog permissions
-ls -l /var/log/syslog
+# Check permissions
+ls -l /var/log/apache2/access.log
+
+# Check the membership of adm group
+getent group adm
 
 # Add splunk user to 'adm' group (Ubuntu) to access syslog
-sudo usermod -aG adm splunk
+sudo usermod -aG adm splunkforwarder
 ```
 ---
 
 ## 4️⃣ Configure Log Monitoring
-###Option 1 – Using CLI
-```bash
-sudo /opt/splunkforwarder/bin/splunk add monitor /var/log/syslog -index linux_logs -sourcetype syslog -auth admin:changeme
-```
-### Option 2 – Using Configuration File
+
+### Configuration File
+
 ```bash
 sudo nano /opt/splunkforwarder/etc/system/local/inputs.conf
 ```
 Add:
 ```
-ini
-Copy code
-[monitor:///var/log/syslog]
+[monitor:///var/log]
 index = linux_logs
 sourcetype = syslog
 disabled = false
@@ -83,19 +83,15 @@ disabled = false
 ## 5️⃣ Configure Forwarding to Indexer
 ```bash
 sudo nano /opt/splunkforwarder/etc/system/local/outputs.conf
-```
 
+```
 Add:
 ```
-ini
-Copy code
 [tcpout]
 defaultGroup = default-autolb-group
-
 [tcpout:default-autolb-group]
-server = <indexer_ip>:9997
-
-[tcpout-server://<indexer_ip>:9997]
+server = 100.100.100.100:9997
+[tcpout-server://100.100.100.100:9997]
 ```
 ---
 ##6️⃣ Restart Universal Forwarder
@@ -123,3 +119,58 @@ You should see syslog events from your Ubuntu machine.
 tail -f /opt/splunkforwarder/var/log/splunk/splunkd.log
 ```
 ---
+
+## Uninstalling Universal Forwarder
+
+The default installation path is /opt/splunkforwarder
+
+Verify the Forwarder Type
+```bash
+/opt/splunkforwarder/bin/splunk version
+```
+
+
+2️⃣ Stop the Forwarder
+
+Before removing it, stop the service:
+
+sudo /opt/splunkforwarder/bin/splunk stop
+
+if the above fails then try the following as it might have been installed as a systemd service:
+
+sudo systemctl stop SplunkForwarder
+
+3️⃣ Disable Auto Start (if configured)
+sudo /opt/splunkforwarder/bin/splunk disable boot-start
+
+
+or if it used systemd:
+
+sudo systemctl disable SplunkForwarder
+
+4️⃣ Remove the Installation
+
+Once it’s stopped, remove the UF directory:
+
+sudo rm -rf /opt/splunkforwarder
+
+
+If it was installed via .deb or .rpm package:
+
+🔹 On Ubuntu / Debian
+sudo dpkg -r splunkforwarder
+
+6️⃣ Verify Removal
+ps -ef | grep splunk
+
+
+You shouldn’t see any running Splunk processes.
+
+And the folder should be gone:
+
+ls /opt | grep splunk
+
+
+
+
+
