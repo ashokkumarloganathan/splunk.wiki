@@ -2,7 +2,7 @@
 
 This session covers:
 
-- Creating a new index in Splunk Enterprise (GUI & CLI)  
+- Creating a new index in Splunk Enterprise GUI 
 - Installing Splunk Universal Forwarder on Ubuntu  
 - Configuring log collection using **inputs.conf**  
 - Forwarding logs to indexer using **outputs.conf**  
