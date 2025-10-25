@@ -133,44 +133,47 @@ Verify the Forwarder Type
 2️⃣ Stop the Forwarder
 
 Before removing it, stop the service:
-
+```bash
 sudo /opt/splunkforwarder/bin/splunk stop
-
+```
 if the above fails then try the following as it might have been installed as a systemd service:
-
+```
 sudo systemctl stop SplunkForwarder
-
+```
 3️⃣ Disable Auto Start (if configured)
+```
 sudo /opt/splunkforwarder/bin/splunk disable boot-start
-
+```
 
 or if it used systemd:
-
+```
 sudo systemctl disable SplunkForwarder
-
+```
 4️⃣ Remove the Installation
 
 Once it’s stopped, remove the UF directory:
-
+```
 sudo rm -rf /opt/splunkforwarder
-
+```
 
 If it was installed via .deb or .rpm package:
 
 🔹 On Ubuntu / Debian
+```
 sudo dpkg -r splunkforwarder
-
+```
 6️⃣ Verify Removal
+```
 ps -ef | grep splunk
-
+```
 
 You shouldn’t see any running Splunk processes.
 
 And the folder should be gone:
-
+```
 ls /opt | grep splunk
-
-
+```
+---
 
 
 
