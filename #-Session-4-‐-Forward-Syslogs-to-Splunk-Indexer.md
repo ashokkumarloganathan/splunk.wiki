@@ -1,9 +1,10 @@
-# Session 4 - Forward Syslogs to Splunk Indexer
+# Session 4 - Forward Syslogs to Splunk Indexer and Deploy Configurations Using Splunk Deployment Server
 
 Before proceeding with the lab please update your lab config with the following steps
 
 ``` bash
 cd Downloads
+apt install unzip
 wget https://github.com/ashokkumarloganathan/splunk/archive/refs/heads/main.zip
 unzip main.zip
 cd splunk-main
@@ -59,8 +60,9 @@ sudo systemctl start rsyslog
 ```
 now its time to add the splunk indexer ip into syslog config to send the logs,the following command creates a new syslog config file.
 
+```bash
 echo '*.* @@100.100.100.100:514' | sudo tee /etc/rsyslog.d/60-forward-to-splunk.conf
-
+```
 Double @@ means TCP; single @ means UDP.
 
 restart the syslog process
