@@ -1,4 +1,4 @@
-# Session 4 - Forward Syslogs to Splunk Indexer and Deploy Configurations Using Splunk Deployment Server
+This session covers how to forward the logs from syslog sources to Splunk indexer, Applicable to systems in which we cannot install universal forwarders.
 
 Before proceeding with the lab please update your lab config with the following steps
 
@@ -31,12 +31,6 @@ Option 1
 * Click Review and then submit 
 
 now we have successfully create a new input port and index to receive the syslogs from ubuntu machine. 
-
-Option 2
-* From indexer GUI click settings --> Data --> Forwarding and Receiving
-* Under Receive data Select Configure Receiving
-* Click New Receiving Port 
-* enter port no as 514 and click Save
 
 ### Setup Ubuntu to send syslogs to splunk
 
