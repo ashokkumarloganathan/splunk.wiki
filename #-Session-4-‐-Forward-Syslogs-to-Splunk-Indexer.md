@@ -4,7 +4,6 @@ Before proceeding with the lab please update your lab config with the following 
 
 ``` bash
 cd Downloads
-apt install unzip
 wget https://github.com/ashokkumarloganathan/splunk/archive/refs/heads/main.zip
 unzip main.zip
 cd splunk-main
