@@ -60,7 +60,7 @@ ls -l /var/log/apache2/access.log
 getent group adm
 
 # Add splunk user to 'adm' group (Ubuntu) to access syslog
-sudo usermod -aG adm splunkforwarder
+sudo usermod -aG adm splunkfwd
 ```
 ---
 
@@ -90,8 +90,8 @@ Add:
 [tcpout]
 defaultGroup = default-autolb-group
 [tcpout:default-autolb-group]
-server = 100.100.100.100:9997
-[tcpout-server://100.100.100.100:9997]
+server = 192.168.255.100:9997
+[tcpout-server://192.168.255.100:9997]
 ```
 ---
 ##6️⃣ Restart Universal Forwarder
