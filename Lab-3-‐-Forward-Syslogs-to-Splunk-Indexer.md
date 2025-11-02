@@ -1,29 +1,45 @@
 This session covers how to forward the logs from syslog sources to Splunk indexer, Applicable to systems in which we cannot install universal forwarders.
 
-Before proceeding with the lab please update your lab config with the following steps
+Start The Lab
 
-``` bash
-cd Downloads
-apt install unzip
-wget https://github.com/ashokkumarloganathan/splunk/archive/refs/heads/main.zip
-unzip main.zip
-cd splunk-main
-chmod +x ./lab.sh
+Run the lab.sh and choose the appropriate option to start or stop the lab.
+
+chmod +x *.sh
 ./lab.sh
-```
-you need to start the lab from following path from next time onwards
 
-```bash
-/Downloads/splunk-main
-```
----
-## Configure Splunk to receive Syslogs from Ubuntu 
+The script has the following options.
+
+"1. Go To Lab Menu:"
+
+Choose the Option 1 to go to Lab Menu and select the Lab 3
+
+Start The Lab.
+-----------------------
+Choose the Lab to Start
+1. Lab 1 - Configuring Universal Forwarder in Ubuntu:
+2. Lab 2 - Configuring Splunk to Receive Syslogs:
+3. Lab 3 - Setting Up Splunk Heavy Forwarder:
+-----------------------
+
+Under Each Lab choose the appropriate option
+
+please use the menu below to navigate through the lab options
+-----------------------
+1. Start The Lab:
+2. Check The Status:
+3. Access DVWA CLI:
+4. Access Splunk CLI:
+5. Access Splunk HF CLI:
+6. Stop The Lab:
+-----------------------
+
+Choose 1 to Start Lab 3
 
 ### Enable Syslog port on Splunk Indexer 
 
 Option 1
 
-* From indexer GUI click settings --> Data --> Data Inputs
+* From indexer GUI (http://192.168.255.100:8000) click settings --> Data --> Data Inputs
 * Local Inputs TCP --> Add New
 * Select TCP & Enter Port as 514 skip all other fields and Click Next
 * On the Source Type as select and select syslog as a source type
@@ -55,7 +71,7 @@ sudo systemctl start rsyslog
 now its time to add the splunk indexer ip into syslog config to send the logs,the following command creates a new syslog config file.
 
 ```bash
-echo '*.* @@100.100.100.100:514' | sudo tee /etc/rsyslog.d/60-forward-to-splunk.conf
+echo '*.* @@192.168.255.100:514' | sudo tee /etc/rsyslog.d/60-forward-to-splunk.conf
 ```
 Double @@ means TCP; single @ means UDP.
 
