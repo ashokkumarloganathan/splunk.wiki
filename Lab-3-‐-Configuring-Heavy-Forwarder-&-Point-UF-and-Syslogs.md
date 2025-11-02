@@ -1,18 +1,19 @@
-This session covers how to forward the logs from syslog sources to Splunk indexer, Applicable to systems in which we cannot install universal forwarders.
+This session covers how to configure and install Splunk Heavy forwarder and re-point the splunk ip from previous all in one splunk instance to a heavy forwarder and view the logs in splunk search head.
 
 ## Start The Lab
 
 Run the lab.sh and choose the appropriate option to start or stop the lab.
-
-chmod +x *.sh
+```bash
 ./lab.sh
-
+```
 The script has the following options.
-
+```bash
 "1. Go To Lab Menu:"
+```
 
-Choose the Option 1 to go to Lab Menu and select the Lab 2
+Choose the Option 1 to go to Lab Menu and select the Lab 3
 
+```bash
 Start The Lab.
 -----------------------
 Choose the Lab to Start
@@ -20,7 +21,7 @@ Choose the Lab to Start
 2. Lab 2 - Configuring Splunk to Receive Syslogs:
 3. Lab 3 - Setting Up Splunk Heavy Forwarder:
 -----------------------
-
+```
 Under Each Lab choose the appropriate option
 
 please use the menu below to navigate through the lab options
@@ -33,48 +34,32 @@ please use the menu below to navigate through the lab options
 6. Stop The Lab:
 -----------------------
 
-Choose 1 to Start Lab 2
+Choose 1 to Start Lab 3
+## Configuring Heavy Forwarder
 
-### Enable Syslog port on Splunk Indexer 
+### Enable Syslog port on Splunk Heavy Forwarder 
 
-Option 1
-
-* From indexer GUI (http://192.168.255.100:8000) click settings --> Data --> Data Inputs
-* Local Inputs TCP --> Add New
-* Select TCP & Enter Port as 514 skip all other fields and Click Next
-* On the Source Type as select and select syslog as a source type
-* Scroll Down to Index Section click Create New Index in Index Name type syslog and click Save
+* From indexer GUI (http://192.168.255.103:8000) click settings --> Data --> Data Inputs
+* Local Inputs UDP --> Add New
+* Select UDP & Enter Port as 514 skip all other fields and Click Next
+* On the Source Type as select and select linux_messages_syslog as a source type
+* Scroll Down to Index Section choose main
 * Click Review and then submit 
 
-now we have successfully create a new input port and index to receive the syslogs from ubuntu machine. 
+### Enable Heavy Forwarder to forward the logs to splunk indexer
 
-### Setup Ubuntu to send syslogs to splunk
+* From indexer GUI (http://192.168.255.103:8000) click settings --> Forwarding and Receiving -->
+* Add Indexer IP 192.168.255.100:9997 and click Save
 
-All Ubuntu Os will have syslog configured by default - you can confirm this by running 
 
-```bash
-sudo systemctl status rsyslog
-```
+## Setup Ubuntu to send syslogs to splunk
 
-if this service is not installed the you can install it by running the following command
+edit the syslog config file using below command
 
 ```bash
-apt update
-apt install rsyslog -y
+rm -f /etc/rsyslog.d/60-forward-to-splunk.conf
+echo '*.* @192.168.255.100:514' | sudo tee /etc/rsyslog.d/60-forward-to-splunk.conf
 ```
-
-if the server is not running you can use the following command to start the service
-
-```bash
-sudo systemctl start rsyslog
-```
-now its time to add the splunk indexer ip into syslog config to send the logs,the following command creates a new syslog config file.
-
-```bash
-echo '*.* @@192.168.255.100:514' | sudo tee /etc/rsyslog.d/60-forward-to-splunk.conf
-```
-Double @@ means TCP; single @ means UDP.
-
 restart the syslog process
 
 ```bash
@@ -86,7 +71,7 @@ sudo systemctl restart rsyslog
 open Splunk UI select Search & Reporting --> in the search bar 
 
 ```spl
-index = syslog
+index = main
 ```
 this should show us the logs received from ubuntu machine.
 
