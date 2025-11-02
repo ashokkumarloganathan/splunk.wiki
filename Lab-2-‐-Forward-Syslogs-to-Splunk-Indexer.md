@@ -11,7 +11,7 @@ The script has the following options.
 
 "1. Go To Lab Menu:"
 
-Choose the Option 1 to go to Lab Menu and select the Lab 3
+Choose the Option 1 to go to Lab Menu and select the Lab 2
 
 Start The Lab.
 -----------------------
@@ -33,7 +33,7 @@ please use the menu below to navigate through the lab options
 6. Stop The Lab:
 -----------------------
 
-Choose 1 to Start Lab 3
+Choose 1 to Start Lab 2
 
 ### Enable Syslog port on Splunk Indexer 
 
