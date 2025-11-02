@@ -1,6 +1,6 @@
 This session covers how to forward the logs from syslog sources to Splunk indexer, Applicable to systems in which we cannot install universal forwarders.
 
-Start The Lab
+## Start The Lab
 
 Run the lab.sh and choose the appropriate option to start or stop the lab.
 
