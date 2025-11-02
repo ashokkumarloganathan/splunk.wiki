@@ -14,7 +14,7 @@ This session covers:
 ## 1️⃣ Create a New Index
 
 ### Using GUI
-1. Login to Splunk Web: `http://<indexer_ip>:8000`  
+1. Login to Splunk Web: `http://192.168.255.100:8000`  
 2. Go to **Settings → Indexes → New Index**  
 3. Enter:
    - **Index Name:** `linux_logs`  
